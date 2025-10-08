@@ -1,0 +1,21 @@
+spring:
+  kafka:
+    bootstrap-servers: mh-kafka-test01.datassic.net:29092
+    consumer:
+      group-id: my-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    #security.protocol: SASL_PLAINTEXT
+    jaas.enabled: true
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: PLAIN
+      ssl.endpoint.identification.algorithm: https
+      sasl.jaas.config: >
+        org.apache.kafka.common.security.plain.PlainLoginModule required
+        username="admin"
+        password="admin-secret";
